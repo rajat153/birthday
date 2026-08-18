@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Shivani! ❤️</title>
+    
+    <!-- Meta tags for visual sharing -->
+    <meta name="description" content="A special birthday surprise for Shivani from Rajat.">
+    <meta name="theme-color" content="#0d1117">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Quicksand:wght@300..700&family=Fira+Code:wght@300..700&display=swap" rel="stylesheet">
+
+    <!-- CSS stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="loading">
+
+    <!-- Starry background (persistent and shared) -->
+    <div class="stars-container">
+        <div id="stars"></div>
+        <div id="stars2"></div>
+        <div id="stars3"></div>
+    </div>
+
+    <!-- Hidden YouTube Player Container (Audio only) -->
+    <div id="youtube-player"></div>
+
+    <!-- Local MP3 Audio Element (Primary Source) -->
+    <audio id="local-audio" src="music.mp3" loop></audio>
+
+    <!-- 1. COUNTDOWN SECTION -->
+    <section id="countdown-section" class="screen-section active">
+        <div class="countdown-card glass">
+            <div class="floating-hearts-bg"></div>
+            <div class="heart-pulse-container">
+                <i class="fa-solid fa-heart main-pulse-heart"></i>
+            </div>
+            
+            <h1 class="countdown-title">Countdown to <span class="highlight">Shivani's</span> Birthday</h1>
+            <p class="countdown-subtitle">Something magical is waiting for my Janu... ❤️</p>
+            
+            <div class="timer-container">
+                <div class="time-block">
+                    <span id="days" class="time-number">00</span>
+                    <span class="time-label">Days</span>
+                </div>
+                <div class="time-block">
+                    <span id="hours" class="time-number">00</span>
+                    <span class="time-label">Hours</span>
+                </div>
+                <div class="time-block">
+                    <span id="minutes" class="time-number">00</span>
+                    <span class="time-label">Mins</span>
+                </div>
+                <div class="time-block">
+                    <span id="seconds" class="time-number">00</span>
+                    <span class="time-label">Secs</span>
+                </div>
+            </div>
+            
+            <div class="countdown-footer-msg">
+                Made with ❤️ by your Software Engineer
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. CELEBRATION SECTION -->
+    <section id="celebration-section" class="screen-section">
+        <!-- Floating Balloons Container -->
+        <div class="balloons-container" id="balloons-container"></div>
+        
+        <!-- Music Cassette Controller (Bottom-Right Floating UI) -->
+        <div class="music-controller glass" id="music-controller">
+            <div class="cassette-icon-wrapper">
+                <i class="fa-solid fa-compact-disc disc-rotating"></i>
+            </div>
+            <div class="music-info">
+                <span class="song-title">Tum Se Hi</span>
+                <span class="song-status">Playing...</span>
+            </div>
+            <div class="music-actions">
+                <button id="music-play-btn" title="Play/Pause"><i class="fa-solid fa-pause"></i></button>
+                <button id="music-mute-btn" title="Mute/Unmute"><i class="fa-solid fa-volume-high"></i></button>
+            </div>
+        </div>
+
+        <div class="celebration-content">
+            <!-- Header greeting -->
+            <div class="birthday-header animate-pop">
+                <h2 class="main-greeting">Happy Birthday, Shivani! 🎂✨</h2>
+                <p class="sweet-subheading">Happy Birthday, beautiful. Today is all about you! ❤️</p>
+            </div>
+
+            <!-- Interactive Cake Section -->
+            <div class="cake-wrapper" id="cake-wrapper">
+                <p class="cake-instruction">Make a wish & click the candles to blow them out! 🌬️</p>
+                <div class="cake">
+                    <div class="candle-container">
+                        <!-- Candle 1 -->
+                        <div class="candle interactive-candle" id="candle-1">
+                            <div class="flame"></div>
+                            <div class="smoke"></div>
+                        </div>
+                        <!-- Candle 2 (Middle) -->
+                        <div class="candle interactive-candle" id="candle-2">
+                            <div class="flame"></div>
+                            <div class="smoke"></div>
+                        </div>
+                        <!-- Candle 3 -->
+                        <div class="candle interactive-candle" id="candle-3">
+                            <div class="flame"></div>
+                            <div class="smoke"></div>
+                        </div>
+                    </div>
+                    <div class="frosting-top"></div>
+                    <div class="cake-layer cake-layer-top"></div>
+                    <div class="cake-layer cake-layer-middle"></div>
+                    <div class="cake-layer cake-layer-bottom"></div>
+                    <div class="plate"></div>
+                </div>
+            </div>
+
+            <!-- Envelope Container (Hidden until candles blown) -->
+            <div class="envelope-wrapper hidden" id="envelope-wrapper">
+                <p class="envelope-instruction animate-bounce-custom">You have a letter from Rajat! Tap to open 💌</p>
+                <div class="envelope" id="envelope">
+                    <div class="flap top-flap"></div>
+                    <div class="pocket"></div>
+                    <div class="letter glass" id="letter">
+                        <div class="letter-inner">
+                            <h3 class="letter-header">Happy Birthday, meri jaan ❤️</h3>
+                            <div class="letter-body-text" id="typewriter-text">
+                                <!-- Written dynamically via Typewriter effect -->
+                            </div>
+                            
+                            <!-- Software Engineer Interactive Console Inside Letter -->
+                            <div class="love-console-container" id="love-console-section">
+                                <div class="console-header">
+                                    <div class="console-dots">
+                                        <span class="dot red-dot"></span>
+                                        <span class="dot yellow-dot"></span>
+                                        <span class="dot green-dot"></span>
+                                    </div>
+                                    <span class="console-title">rajat_love_compiler.js</span>
+                                </div>
+                                <div class="console-body">
+                                    <pre><code class="language-js"><span class="keyword">const</span> <span class="variable">relationship</span> = {
+    boyfriend: <span class="string">"Rajat"</span>,
+    girlfriend: <span class="string">"Shivani"</span>,
+    nicknames: [<span class="string">"janu"</span>, <span class="string">"baby"</span>],
+    loveStatus: <span class="string">"infinite"</span>,
+    uninstallOption: <span class="keyword">null</span> <span class="comment">// Error: Action not allowed!</span>
+};
+
+<span class="keyword">function</span> <span class="function-name">launchCelebration</span>() {
+    <span class="keyword">if</span> (<span class="variable">relationship</span>.girlfriend === <span class="string">"Shivani"</span>) {
+        <span class="variable">love</span>.level += <span class="number">100</span>;
+        <span class="keyword">return</span> <span class="string">"Happy Birthday, Beautiful! ❤️"</span>;
+    }
+}</code></pre>
+                                </div>
+                                <div class="console-actions">
+                                    <button class="run-btn" id="run-love-btn">
+                                        <i class="fa-solid fa-play"></i> Run Love Program
+                                    </button>
+                                </div>
+                                <div class="console-output hidden" id="console-output">
+                                    <p class="output-line success">> COMPILING SUCCESSFUL...</p>
+                                    <p class="output-line">> EXECUTION COMPLETED WITH STATUS: INFINITE LOVE</p>
+                                    <p class="output-line highlight">> "You are stuck with this software engineer forever!" 😂❤️</p>
+                                </div>
+                            </div>
+                            
+                            <div class="letter-footer">
+                                Always Yours,<br>
+                                <strong>Rajat</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- DEVELOPER PREVIEW / BYPASS CONTROL (At bottom left, clean and subtle) -->
+    <div class="dev-bypass-control">
+        <button id="bypass-timer-btn" title="Unlock Page Instantly (For Rajat to test)">
+            <i class="fa-solid fa-key"></i> Preview Celebration
+        </button>
+    </div>
+
+    <!-- GSAP for smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <!-- Canvas Confetti CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- YouTube IFrame API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+
+    <!-- App JS -->
+    <script src="app.js"></script>
+</body>
+</html>

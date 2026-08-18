@@ -1,0 +1,1175 @@
+/* ==========================================
+   SHIVANI'S BIRTHDAY PAGE STYLE SHEET
+   ========================================== */
+
+/* Typography & Root Variables */
+:root {
+    --bg-dark: #070913;
+    --bg-countdown: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+    --bg-celebration: linear-gradient(135deg, #11081a 0%, #29081d 50%, #4a0e2e 100%);
+    
+    --primary: #ff4d6d;
+    --primary-light: #ff758f;
+    --primary-dark: #c9184a;
+    --accent: #ffd700; /* Gold */
+    --accent-rose: #ffb5a7;
+    
+    --text-light: #f8f9fa;
+    --text-muted: #a5a5ad;
+    
+    --font-fancy: 'Playfair Display', serif;
+    --font-cute: 'Quicksand', sans-serif;
+    --font-mono: 'Fira Code', monospace;
+    
+    --shadow-glove: 0 0 15px rgba(255, 77, 109, 0.4);
+    --shadow-gold: 0 0 15px rgba(255, 215, 0, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-bg: rgba(255, 255, 255, 0.04);
+}
+
+/* Global Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    font-family: var(--font-cute);
+    color: var(--text-light);
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    transition: background 1.5s ease-in-out;
+}
+
+body.loading {
+    background: var(--bg-countdown);
+}
+
+body.celebrating {
+    background: var(--bg-celebration);
+}
+
+/* Glassmorphism utility */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* ==========================================
+   PERSISTENT STARRY BACKGROUND
+   ========================================== */
+.stars-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Generate multiple layered star shadows using CSS */
+#stars, #stars2, #stars3 {
+    position: absolute;
+    border-radius: 50%;
+    background: transparent;
+}
+
+#stars {
+    width: 1px;
+    height: 1px;
+    box-shadow: 
+        100px 200px #fff, 300px 400px #fff, 500px 100px #fff, 700px 300px #fff, 900px 500px #fff,
+        200px 600px #fff, 400px 200px #fff, 600px 700px #fff, 800px 100px #fff, 1000px 400px #fff,
+        150px 800px #fff, 350px 900px #fff, 550px 600px #fff, 750px 800px #fff, 950px 700px #fff,
+        1200px 150px #fff, 1300px 350px #fff, 1400px 650px #fff, 1500px 200px #fff, 1600px 800px #fff,
+        1100px 900px #fff, 1700px 400px #fff, 1800px 600px #fff, 1900px 150px #fff, 2000px 850px #fff;
+    animation: starTwinkle 3s infinite ease-in-out alternate;
+}
+
+#stars2 {
+    width: 2px;
+    height: 2px;
+    box-shadow: 
+        150px 250px rgba(255,215,0,0.8), 350px 450px rgba(255,215,0,0.8), 550px 150px rgba(255,215,0,0.8), 
+        750px 350px rgba(255,215,0,0.8), 950px 550px rgba(255,215,0,0.8), 250px 650px rgba(255,215,0,0.8), 
+        450px 250px rgba(255,215,0,0.8), 650px 750px rgba(255,215,0,0.8), 850px 150px rgba(255,215,0,0.8),
+        1150px 250px rgba(255,215,0,0.8), 1350px 450px rgba(255,215,0,0.8), 1550px 150px rgba(255,215,0,0.8),
+        1750px 650px rgba(255,215,0,0.8), 1950px 350px rgba(255,215,0,0.8);
+    animation: starTwinkle 4s infinite ease-in-out alternate-reverse;
+}
+
+#stars3 {
+    width: 3px;
+    height: 3px;
+    box-shadow: 
+        200px 300px rgba(255, 77, 109, 0.7), 400px 500px rgba(255, 77, 109, 0.7), 600px 200px rgba(255, 77, 109, 0.7),
+        800px 400px rgba(255, 77, 109, 0.7), 1000px 600px rgba(255, 77, 109, 0.7), 300px 700px rgba(255, 77, 109, 0.7),
+        1200px 400px rgba(255, 77, 109, 0.7), 1400px 800px rgba(255, 77, 109, 0.7), 1600px 300px rgba(255, 77, 109, 0.7),
+        1800px 700px rgba(255, 77, 109, 0.7);
+    animation: starTwinkle 5s infinite ease-in-out alternate;
+}
+
+@keyframes starTwinkle {
+    0% { opacity: 0.3; }
+    100% { opacity: 1.0; }
+}
+
+/* ==========================================
+   SCREEN SECTIONS / TRANSITIONS
+   ========================================== */
+.screen-section {
+    position: absolute;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 1s ease-in-out, visibility 1s ease-in-out;
+}
+
+.screen-section.active {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* ==========================================
+   1. COUNTDOWN CARD STYLE
+   ========================================== */
+.countdown-card {
+    width: 100%;
+    max-width: 580px;
+    padding: 45px 30px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+    overflow: hidden;
+    z-index: 50;
+}
+
+/* Glowing/pulsing big heart background behind the card */
+.heart-pulse-container {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.main-pulse-heart {
+    font-size: 4.5rem;
+    color: var(--primary);
+    filter: drop-shadow(0 0 10px rgba(255, 77, 109, 0.6));
+    animation: heartPulse 1.2s infinite cubic-bezier(0.215, 0.610, 0.355, 1);
+}
+
+@keyframes heartPulse {
+    0% { transform: scale(1); filter: drop-shadow(0 0 5px rgba(255, 77, 109, 0.6)); }
+    15% { transform: scale(1.15); filter: drop-shadow(0 0 15px rgba(255, 77, 109, 0.9)); }
+    30% { transform: scale(1); filter: drop-shadow(0 0 5px rgba(255, 77, 109, 0.6)); }
+    45% { transform: scale(1.15); filter: drop-shadow(0 0 15px rgba(255, 77, 109, 0.9)); }
+    70% { transform: scale(1); filter: drop-shadow(0 0 5px rgba(255, 77, 109, 0.6)); }
+    100% { transform: scale(1); }
+}
+
+.countdown-title {
+    font-family: var(--font-fancy);
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+    color: var(--text-light);
+}
+
+.countdown-title .highlight {
+    color: var(--accent);
+    text-shadow: var(--shadow-gold);
+    display: inline-block;
+    position: relative;
+}
+
+.countdown-title .highlight::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.countdown-subtitle {
+    font-size: 1rem;
+    color: var(--accent-rose);
+    margin-bottom: 35px;
+    font-weight: 300;
+}
+
+/* Timer Clock Digits */
+.timer-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+}
+
+.time-block {
+    flex: 1;
+    min-width: 90px;
+    padding: 15px 10px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.time-block::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: rgba(255,255,255,0.02);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.time-number {
+    font-family: var(--font-fancy);
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    line-height: 1;
+    margin-bottom: 5px;
+    z-index: 2;
+}
+
+.time-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    font-weight: 500;
+    z-index: 2;
+}
+
+.countdown-footer-msg {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+/* ==========================================
+   2. CELEBRATION CONTENT AREA
+   ========================================== */
+#celebration-section {
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow-y: auto;
+    padding: 60px 20px 40px;
+}
+
+.celebration-content {
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    z-index: 20;
+}
+
+/* Header greeting */
+.birthday-header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.main-greeting {
+    font-family: var(--font-fancy);
+    font-size: 2.8rem;
+    background: linear-gradient(to right, var(--accent), var(--primary-light), var(--accent));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(255, 77, 109, 0.2);
+    animation: textGradientFlow 4s infinite linear, textGlow 2.5s infinite alternate ease-in-out;
+    margin-bottom: 8px;
+}
+
+.sweet-subheading {
+    font-size: 1.1rem;
+    color: var(--accent-rose);
+    font-weight: 300;
+}
+
+@keyframes textGradientFlow {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+}
+
+@keyframes textGlow {
+    0% { filter: drop-shadow(0 0 2px rgba(255, 77, 109, 0.3)); }
+    100% { filter: drop-shadow(0 0 10px rgba(255, 77, 109, 0.6)); }
+}
+
+/* ==========================================
+   BALLOONS COMPONENT
+   ========================================== */
+.balloons-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 15;
+    overflow: hidden;
+}
+
+.balloon {
+    position: absolute;
+    width: 60px;
+    height: 75px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    bottom: -100px;
+    animation: floatUp 15s linear infinite;
+    box-shadow: inset -5px -5px 15px rgba(0,0,0,0.15), 0 10px 15px rgba(0,0,0,0.1);
+}
+
+.balloon::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+}
+
+/* Color variations for balloons */
+.balloon.pink { background: rgba(255, 77, 109, 0.85); }
+.balloon.pink::after { border-bottom: 8px solid rgba(255, 77, 109, 0.85); }
+
+.balloon.gold { background: rgba(255, 215, 0, 0.85); }
+.balloon.gold::after { border-bottom: 8px solid rgba(255, 215, 0, 0.85); }
+
+.balloon.red { background: rgba(201, 24, 74, 0.85); }
+.balloon.red::after { border-bottom: 8px solid rgba(201, 24, 74, 0.85); }
+
+.balloon.lavender { background: rgba(181, 167, 245, 0.85); }
+.balloon.lavender::after { border-bottom: 8px solid rgba(181, 167, 245, 0.85); }
+
+/* Balloon strings */
+.balloon-string {
+    position: absolute;
+    width: 1px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.25);
+    bottom: -86px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.9;
+    }
+    90% {
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(-120vh) rotate(15deg);
+        opacity: 0;
+    }
+}
+
+/* ==========================================
+   3. THE INTERACTIVE CAKE
+   ========================================== */
+.cake-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    background: rgba(0, 0, 0, 0.15);
+    padding: 30px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+}
+
+.cake-wrapper.fade-out {
+    opacity: 0;
+    transform: scale(0.9);
+    pointer-events: none;
+    position: absolute;
+    visibility: hidden;
+}
+
+.cake-instruction {
+    font-size: 0.95rem;
+    color: var(--accent);
+    font-weight: 500;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.2);
+    text-align: center;
+}
+
+.cake {
+    position: relative;
+    width: 250px;
+    height: 180px;
+    margin-top: 40px;
+    cursor: pointer;
+}
+
+.plate {
+    width: 280px;
+    height: 16px;
+    background: linear-gradient(180deg, #f0f0f0 0%, #d8d8d8 100%);
+    border-radius: 10px;
+    position: absolute;
+    bottom: -10px;
+    left: -15px;
+    box-shadow: 0 8px 12px rgba(0,0,0,0.3);
+}
+
+.cake-layer {
+    position: absolute;
+    width: 250px;
+    border-radius: 15px 15px 5px 5px;
+    box-shadow: inset -10px -5px 15px rgba(0,0,0,0.15);
+}
+
+.cake-layer-bottom {
+    bottom: 0;
+    height: 55px;
+    background: #6f4e37; /* Chocolate */
+    border-bottom: 2px solid rgba(0,0,0,0.1);
+}
+
+.cake-layer-middle {
+    bottom: 50px;
+    height: 50px;
+    background: var(--primary-dark); /* Red Velvet */
+    border-bottom: 2px solid rgba(0,0,0,0.1);
+}
+
+.cake-layer-top {
+    bottom: 95px;
+    height: 45px;
+    background: #ffb5a7; /* Strawberry */
+}
+
+/* Cream Frosting dripping */
+.frosting-top {
+    position: absolute;
+    bottom: 135px;
+    width: 250px;
+    height: 12px;
+    background: #fff;
+    border-radius: 10px 10px 0 0;
+    z-index: 5;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+.frosting-top::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 10px;
+    top: 8px;
+    background: radial-gradient(circle, #fff 60%, transparent 62%);
+    background-size: 20px 20px;
+}
+
+/* Candle design */
+.candle-container {
+    position: absolute;
+    bottom: 140px;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 0 30px;
+    z-index: 10;
+}
+
+.candle {
+    position: relative;
+    width: 12px;
+    height: 45px;
+    background: linear-gradient(to right, #ffd700, #ff8c00);
+    border-radius: 6px 6px 0 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+/* Spiral stripes on candle */
+.candle::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(45deg, transparent, transparent 5px, #fff 5px, #fff 10px);
+    opacity: 0.65;
+    border-radius: 6px 6px 0 0;
+}
+
+/* Flicker Flame CSS */
+.flame {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 18px;
+    background: radial-gradient(circle at bottom, #fff 20%, #ff8c00 60%, #ff4d6d 100%);
+    border-radius: 50% 50% 20% 20% / 60% 60% 40% 40%;
+    box-shadow: 0 0 10px rgba(255,140,0,0.8), 0 0 20px rgba(255,77,109,0.5);
+    transform-origin: center bottom;
+    animation: flicker 1.2s infinite alternate ease-in-out;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+@keyframes flicker {
+    0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+    100% { transform: translateX(-50%) scale(1.1) rotate(2deg); }
+}
+
+/* Candle Smoke Animation */
+.smoke {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 20px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    transform-origin: center bottom;
+}
+
+/* Extinguished Candle State */
+.candle.blown-out .flame {
+    opacity: 0;
+    transform: translateX(-50%) scale(0);
+}
+
+.candle.blown-out .smoke {
+    animation: riseSmoke 1.5s forwards ease-out;
+}
+
+@keyframes riseSmoke {
+    0% {
+        opacity: 0.8;
+        transform: translateX(-50%) translateY(0) scale(1) skewX(0);
+        filter: blur(0px);
+    }
+    50% {
+        transform: translateX(-10px) translateY(-15px) scale(1.5) skewX(10deg);
+        filter: blur(2px);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-20px) translateY(-40px) scale(2.5) skewX(20deg);
+        filter: blur(4px);
+    }
+}
+
+/* ==========================================
+   4. THE INTERACTIVE ENVELOPE & LETTER
+   ========================================== */
+.envelope-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    perspective: 1000px;
+    margin-top: 10px;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.envelope-wrapper.hidden {
+    display: none;
+    opacity: 0;
+}
+
+.envelope-instruction {
+    font-size: 1.05rem;
+    color: var(--accent);
+    font-weight: 600;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.animate-bounce-custom {
+    animation: floatBounce 2s infinite ease-in-out;
+}
+
+@keyframes floatBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* Envelope Container */
+.envelope {
+    position: relative;
+    width: 100%;
+    max-width: 550px;
+    height: 320px;
+    background: #bf0637; /* Rich dark velvet red */
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease;
+    margin-bottom: 50px;
+}
+
+/* Front Pocket */
+.envelope .pocket {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #c90e3f 0%, #990022 100%);
+    border-radius: 0 0 10px 10px;
+    z-index: 30;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Diagonal folded lines of envelope using CSS clip-path or borders */
+.envelope .pocket::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #a80029 50%, transparent 50.5%);
+    z-index: 31;
+    border-radius: 0 0 0 10px;
+}
+
+.envelope .pocket::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(-45deg, #940024 50%, transparent 50.5%);
+    z-index: 32;
+    border-radius: 0 0 10px 0;
+}
+
+/* Top Flap */
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 275px solid transparent; /* half of 550px */
+    border-right: 275px solid transparent;
+    border-top: 160px solid #c90e3f; /* Dark crimson flap */
+    border-top-color: #bf0637;
+    transform-origin: top center;
+    transition: transform 0.6s ease-in-out, z-index 0.3s ease-in-out;
+    z-index: 40;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+}
+
+@media(max-width: 580px) {
+    .envelope {
+        height: 220px;
+    }
+    .flap {
+        border-left: 170px solid transparent;
+        border-right: 170px solid transparent;
+        border-top: 110px solid #c90e3f;
+    }
+}
+
+/* When the envelope is opened */
+.envelope.open .flap {
+    transform: rotateX(180deg);
+    z-index: 10;
+}
+
+/* The actual letter paper inside the envelope */
+.letter {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: calc(100% - 30px);
+    height: calc(100% - 30px);
+    background: rgba(255, 255, 255, 0.08); /* Frosted Glass */
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    z-index: 20;
+    padding: 30px 25px;
+    color: var(--text-light);
+    overflow: hidden;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), height 0.8s ease, z-index 0.4s ease;
+    box-shadow: inset 0 0 20px rgba(255,255,255,0.05);
+}
+
+/* Expanded/Pulled Out Letter State */
+.envelope.open .letter {
+    transform: translateY(-280px);
+    height: auto;
+    max-height: fit-content;
+    z-index: 45;
+    background: rgba(23, 14, 30, 0.95); /* Deeper warm purple/indigo glass */
+    border: 1px solid rgba(255, 77, 109, 0.3);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 77, 109, 0.1);
+}
+
+@media(max-width: 580px) {
+    .envelope.open .letter {
+        transform: translateY(-180px);
+    }
+}
+
+.letter-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-align: left;
+}
+
+.letter-header {
+    font-family: var(--font-fancy);
+    font-size: 1.8rem;
+    color: var(--accent);
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+}
+
+.letter-body-text {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    font-weight: 300;
+    white-space: pre-wrap;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.letter-footer {
+    align-self: flex-end;
+    font-family: var(--font-fancy);
+    font-size: 1.2rem;
+    line-height: 1.5;
+    text-align: right;
+    color: var(--accent-rose);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 15px;
+    width: 60%;
+}
+
+/* Heart inside typewriter cursor */
+.letter-body-text::after {
+    content: '❤️';
+    animation: cursorPulse 0.8s infinite alternate;
+    display: inline-block;
+    margin-left: 2px;
+}
+
+@keyframes cursorPulse {
+    0% { opacity: 0.2; }
+    100% { opacity: 1; transform: scale(1.1); }
+}
+
+/* ==========================================
+   5. SOFTWARE ENGINEER LOVE CONSOLE
+   ========================================== */
+.love-console-container {
+    background: #0f1015;
+    border: 1px solid rgba(255, 77, 109, 0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    margin: 25px 0 10px;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.love-console-container.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.console-header {
+    background: #181920;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.console-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.red-dot { background: #ff5f56; }
+.yellow-dot { background: #ffbd2e; }
+.green-dot { background: #27c93f; }
+
+.console-title {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.console-body {
+    padding: 15px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    overflow-x: auto;
+    color: #abb2bf;
+}
+
+/* Code coloring definitions */
+.keyword { color: #c678dd; }
+.variable { color: #e06c75; }
+.string { color: #98c379; }
+.number { color: #d19a66; }
+.comment { color: #5c6370; font-style: italic; }
+.function-name { color: #61afef; }
+
+.console-actions {
+    padding: 10px 15px;
+    background: #14151b;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.run-btn {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    border: none;
+    padding: 8px 18px;
+    font-family: var(--font-cute);
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 10px rgba(255, 77, 109, 0.3);
+    transition: all 0.3s ease;
+}
+
+.run-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 77, 109, 0.5);
+}
+
+.run-btn:active {
+    transform: translateY(0);
+}
+
+.console-output {
+    background: #090a0f;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding: 15px;
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+.output-line {
+    margin-bottom: 5px;
+    color: #27c93f; /* Success green */
+}
+
+.output-line.success {
+    color: #27c93f;
+    font-weight: bold;
+}
+
+.output-line.highlight {
+    color: var(--accent);
+    margin-top: 8px;
+    border-left: 2px solid var(--accent);
+    padding-left: 10px;
+}
+
+/* ==========================================
+   6. FLOATING CASSETTE MUSIC CONTROLLER
+   ========================================== */
+.music-controller {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 100;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    transition: all 0.5s ease;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cassette-icon-wrapper {
+    font-size: 1.8rem;
+    color: var(--accent);
+    animation: discGlow 2s infinite alternate;
+}
+
+.disc-rotating {
+    animation: spin 3s linear infinite;
+    animation-play-state: running;
+}
+
+.music-controller.paused .disc-rotating {
+    animation-play-state: paused;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes discGlow {
+    0% { filter: drop-shadow(0 0 2px rgba(255, 215, 0, 0.3)); }
+    100% { filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.7)); }
+}
+
+.music-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.song-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+.song-status {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.music-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.music-actions button {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text-light);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.music-actions button:hover {
+    background: rgba(255, 77, 109, 0.2);
+    border-color: var(--primary);
+    color: var(--primary-light);
+}
+
+/* ==========================================
+   7. DEVELOPER PREVIEW / BYPASS CONTROL
+   ========================================== */
+.dev-bypass-control {
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    z-index: 100;
+}
+
+#bypass-timer-btn {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-muted);
+    padding: 8px 14px;
+    font-family: var(--font-cute);
+    font-size: 0.75rem;
+    border-radius: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+#bypass-timer-btn:hover {
+    color: var(--accent);
+    background: rgba(255, 215, 0, 0.1);
+    border-color: rgba(255, 215, 0, 0.3);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.15);
+}
+
+/* ==========================================
+   UTILITY & TRANSITIONS
+   ========================================== */
+.hidden {
+    display: none !important;
+}
+
+/* Pulse Heart Animations */
+.floating-hearts-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.35;
+}
+
+.pulsing-star {
+    position: absolute;
+    background: radial-gradient(circle, #fff, transparent);
+    border-radius: 50%;
+    animation: starPulse 2s infinite ease-in-out alternate;
+}
+
+@keyframes starPulse {
+    0% { transform: scale(0.6); opacity: 0.4; }
+    100% { transform: scale(1.3); opacity: 1.0; }
+}
+
+/* Mobile Responsiveness Rules */
+@media (max-width: 768px) {
+    .countdown-card {
+        padding: 30px 20px;
+        margin: 15px;
+    }
+    
+    .countdown-title {
+        font-size: 1.8rem;
+    }
+    
+    .timer-container {
+        gap: 8px;
+    }
+    
+    .time-block {
+        min-width: 70px;
+        padding: 10px 5px;
+    }
+    
+    .time-number {
+        font-size: 1.9rem;
+    }
+    
+    .main-greeting {
+        font-size: 2.1rem;
+    }
+    
+    .sweet-subheading {
+        font-size: 0.95rem;
+    }
+    
+    .cake-wrapper {
+        padding: 20px;
+    }
+    
+    .cake {
+        width: 210px;
+        height: 160px;
+        transform: scale(0.9);
+    }
+    
+    .plate {
+        width: 240px;
+    }
+    
+    .cake-layer {
+        width: 210px;
+    }
+    
+    .frosting-top {
+        width: 210px;
+    }
+    
+    .letter-header {
+        font-size: 1.4rem;
+    }
+    
+    .letter-body-text {
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+    
+    .music-controller {
+        bottom: 15px;
+        right: 15px;
+        padding: 8px 10px;
+    }
+    
+    .song-title {
+        display: none; /* Hide text on very small devices if compact */
+    }
+}
+
+/* YouTube Iframe off-screen container */
+#youtube-player {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+    width: 200px;
+    height: 200px;
+    pointer-events: none;
+}
