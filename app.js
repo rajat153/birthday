@@ -247,11 +247,7 @@ function toggleMute() {
    4. EVENT LISTENERS SETUP
    ========================================== */
 function setupEventListeners() {
-    // Dev Bypass button
-    const bypassBtn = document.getElementById("bypass-timer-btn");
-    bypassBtn.addEventListener("click", () => {
-        unlockCelebration();
-    });
+
 
     // Music Player controls
     document.getElementById("music-play-btn").addEventListener("click", togglePlay);
