@@ -537,6 +537,18 @@ body.celebrating {
     box-shadow: 0 2px 5px rgba(0,0,0,0.15);
 }
 
+/* Expand touch target for mobile usability */
+.interactive-candle::before {
+    content: '';
+    position: absolute;
+    top: -25px;
+    left: -20px;
+    right: -20px;
+    bottom: -15px;
+    z-index: 5;
+    cursor: pointer;
+}
+
 /* Spiral stripes on candle */
 .candle::after {
     content: '';
@@ -624,7 +636,11 @@ body.celebrating {
     gap: 15px;
     perspective: 1000px;
     margin-top: 10px;
-    transition: opacity 0.8s ease-in-out;
+    transition: opacity 0.8s ease-in-out, padding-bottom 0.5s ease;
+}
+
+.envelope-wrapper.opened-state {
+    padding-bottom: 520px; /* Space for absolute-positioned letter to display in standard scroll flow */
 }
 
 .envelope-wrapper.hidden {
@@ -706,12 +722,10 @@ body.celebrating {
     position: absolute;
     top: 0;
     left: 0;
-    width: 0;
-    height: 0;
-    border-left: 275px solid transparent; /* half of 550px */
-    border-right: 275px solid transparent;
-    border-top: 160px solid #c90e3f; /* Dark crimson flap */
-    border-top-color: #bf0637;
+    width: 100%;
+    height: 160px;
+    background: #bf0637; /* Dark crimson flap */
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
     transform-origin: top center;
     transition: transform 0.6s ease-in-out, z-index 0.3s ease-in-out;
     z-index: 40;
@@ -723,9 +737,7 @@ body.celebrating {
         height: 220px;
     }
     .flap {
-        border-left: 170px solid transparent;
-        border-right: 170px solid transparent;
-        border-top: 110px solid #c90e3f;
+        height: 110px;
     }
 }
 
@@ -1130,6 +1142,24 @@ body.celebrating {
     
     .song-title {
         display: none; /* Hide text on very small devices if compact */
+    }
+    
+    .envelope-wrapper.opened-state {
+        padding-bottom: 740px; /* Space for absolute-positioned letter on mobile */
+    }
+    
+    .console-body pre code {
+        font-size: 0.72rem !important;
+        white-space: pre-wrap !important;
+        word-break: break-all !important;
+    }
+    
+    .love-console-container {
+        margin: 15px 0 5px;
+    }
+    
+    .console-body {
+        padding: 10px;
     }
 }
 

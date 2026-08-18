@@ -288,9 +288,13 @@ function setupEventListeners() {
 
     // Envelope click (Reveal letter)
     const envelope = document.getElementById("envelope");
+    const envelopeWrapper = document.getElementById("envelope-wrapper");
     envelope.addEventListener("click", () => {
         if (!envelope.classList.contains("open")) {
             envelope.classList.add("open");
+            if (envelopeWrapper) {
+                envelopeWrapper.classList.add("opened-state");
+            }
             // Pull letter out & type Rajat's message
             setTimeout(() => {
                 startLetterTypewriter();
