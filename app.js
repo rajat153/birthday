@@ -3,13 +3,13 @@
    ========================================== */
 
 // Config & Variables
-const TARGET_DATE = new Date("Aug 19, 2026 00:00:00").getTime();
+const TARGET_DATE = new Date(2026, 7, 19, 0, 0, 0).getTime();
 // For local testing: if you need to test the transition timer, change this date
 let countdownInterval;
 let ytPlayer = null;
 let isCelebrationUnlocked = false;
 let ytPlayerReady = false;
-let useLocalAudio = false;
+let useLocalAudio = true;
 
 // Rajat's heartfelt letter content
 const letterText = `Happy Birthday, meri jaan ❤️
@@ -164,10 +164,17 @@ function playMusic() {
                 useLocalAudio = true;
             })
             .catch((err) => {
-                console.warn("Local MP3 play failed or file missing. Trying YouTube fallback...", err);
-                playYouTubeMusic();
+                if (err.name === "NotAllowedError") {
+                    console.log("Autoplay blocked by browser policy. Awaiting user interaction.");
+                    useLocalAudio = true; // Keep local audio active so page clicks play it
+                } else {
+                    console.warn("Local MP3 play failed or file missing. Trying YouTube fallback...", err);
+                    useLocalAudio = false;
+                    playYouTubeMusic();
+                }
             });
     } else {
+        useLocalAudio = false;
         playYouTubeMusic();
     }
 }
@@ -308,14 +315,27 @@ function setupEventListeners() {
 
     // Global interaction fallback for audio play constraints
     const interactionHandler = () => {
-        if (isCelebrationUnlocked && ytPlayerReady && ytPlayer) {
-            const playerState = ytPlayer.getPlayerState();
-            // If the audio isn't playing and hasn't been intentionally paused by user
-            if (playerState !== YT.PlayerState.PLAYING && !document.getElementById("music-controller").classList.contains("paused")) {
-                playMusic();
-                // Clean up listener so it doesn't fire endlessly on every click
-                document.body.removeEventListener("click", interactionHandler);
-                document.body.removeEventListener("touchstart", interactionHandler);
+        if (isCelebrationUnlocked) {
+            if (useLocalAudio) {
+                const localAudio = document.getElementById("local-audio");
+                if (localAudio && localAudio.paused && !document.getElementById("music-controller").classList.contains("paused")) {
+                    localAudio.play()
+                        .then(() => {
+                            console.log("Local audio played on user interaction");
+                            document.body.removeEventListener("click", interactionHandler);
+                            document.body.removeEventListener("touchstart", interactionHandler);
+                        })
+                        .catch((err) => {
+                            console.warn("Local audio interaction play failed:", err);
+                        });
+                }
+            } else if (ytPlayerReady && ytPlayer) {
+                const playerState = ytPlayer.getPlayerState();
+                if (playerState !== YT.PlayerState.PLAYING && !document.getElementById("music-controller").classList.contains("paused")) {
+                    ytPlayer.playVideo();
+                    document.body.removeEventListener("click", interactionHandler);
+                    document.body.removeEventListener("touchstart", interactionHandler);
+                }
             }
         }
     };
