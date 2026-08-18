@@ -33,7 +33,10 @@
     <div id="youtube-player"></div>
 
     <!-- Local MP3 Audio Element (Primary Source) -->
-    <audio id="local-audio" src="music.mp3" loop></audio>
+    <audio id="local-audio" loop preload="auto">
+        <source src="music.m4a" type="audio/mp4">
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
 
     <!-- 1. COUNTDOWN SECTION -->
     <section id="countdown-section" class="screen-section active">

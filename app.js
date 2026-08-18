@@ -156,7 +156,7 @@ function playMusic() {
     const localAudio = document.getElementById("local-audio");
     
     // Try to play local MP3 first
-    if (localAudio && localAudio.src) {
+    if (localAudio && (localAudio.src || localAudio.querySelector("source"))) {
         localAudio.play()
             .then(() => {
                 console.log("Playing local MP3 audio");
