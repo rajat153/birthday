@@ -260,6 +260,12 @@ function setupEventListeners() {
     document.getElementById("music-play-btn").addEventListener("click", togglePlay);
     document.getElementById("music-mute-btn").addEventListener("click", toggleMute);
 
+    // Make Music Controller Draggable
+    const musicController = document.getElementById("music-controller");
+    if (musicController) {
+        makeElementDraggable(musicController);
+    }
+
     // Interactive Cake Candles
     const candles = document.querySelectorAll(".interactive-candle");
     let blownOutCount = 0;
@@ -528,4 +534,98 @@ function heartsConfettiExplosion() {
             requestAnimationFrame(frame);
         }
     }());
+}
+
+/* ==========================================
+   8. DRAGGABLE ELEMENT UTILITY
+   ========================================== */
+function makeElementDraggable(element) {
+    let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+    let isDragging = false;
+    let dragThreshold = 5; // Pixels of movement required to count as dragging
+    let startX = 0, startY = 0;
+
+    element.addEventListener("mousedown", dragStart);
+    element.addEventListener("touchstart", dragStart, { passive: false });
+
+    function dragStart(e) {
+        // Prevent default browser behavior except on buttons inside the element
+        if (e.target.tagName === 'BUTTON' || e.target.closest('button')) {
+            return;
+        }
+
+        // Get coordinates depending on touch or mouse
+        const clientX = e.type === "touchstart" ? e.touches[0].clientX : e.clientX;
+        const clientY = e.type === "touchstart" ? e.touches[0].clientY : e.clientY;
+
+        startX = clientX;
+        startY = clientY;
+        isDragging = false;
+
+        // Bounding rect to switch from bottom/right positioning to top/left
+        const rect = element.getBoundingClientRect();
+        element.style.bottom = "auto";
+        element.style.right = "auto";
+        element.style.left = rect.left + "px";
+        element.style.top = rect.top + "px";
+
+        pos3 = clientX;
+        pos4 = clientY;
+
+        if (e.type === "touchstart") {
+            document.addEventListener("touchmove", dragMove, { passive: false });
+            document.addEventListener("touchend", dragEnd);
+        } else {
+            document.addEventListener("mousemove", dragMove);
+            document.addEventListener("mouseup", dragEnd);
+        }
+    }
+
+    function dragMove(e) {
+        const clientX = e.type === "touchmove" ? e.touches[0].clientX : e.clientX;
+        const clientY = e.type === "touchmove" ? e.touches[0].clientY : e.clientY;
+
+        // Check if movement exceeds threshold
+        if (!isDragging) {
+            const distance = Math.hypot(clientX - startX, clientY - startY);
+            if (distance > dragThreshold) {
+                isDragging = true;
+                element.classList.add("dragging");
+            }
+        }
+
+        if (isDragging) {
+            e.preventDefault(); // Prevent scrolling on touchmove
+
+            pos1 = pos3 - clientX;
+            pos2 = pos4 - clientY;
+            pos3 = clientX;
+            pos4 = clientY;
+
+            // Calculate new position
+            let newTop = element.offsetTop - pos2;
+            let newLeft = element.offsetLeft - pos1;
+
+            // Constrain inside viewport (with 10px padding)
+            const rect = element.getBoundingClientRect();
+            const maxLeft = window.innerWidth - rect.width;
+            const maxTop = window.innerHeight - rect.height;
+
+            newLeft = Math.max(10, Math.min(newLeft, maxLeft - 10));
+            newTop = Math.max(10, Math.min(newTop, maxTop - 10));
+
+            element.style.top = newTop + "px";
+            element.style.left = newLeft + "px";
+        }
+    }
+
+    function dragEnd(e) {
+        element.classList.remove("dragging");
+
+        // Remove listeners
+        document.removeEventListener("mousemove", dragMove);
+        document.removeEventListener("mouseup", dragEnd);
+        document.removeEventListener("touchmove", dragMove);
+        document.removeEventListener("touchend", dragEnd);
+    }
 }
